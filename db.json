@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "id": "c2bc",
+      "firstName": "simran",
+      "lastName": "shinde",
+      "phone": "5436789951",
+      "email": "simran@gmail.com"
+    },
+    {
+      "id": "65e8",
+      "firstName": "pranav",
+      "lastName": "patil",
+      "phone": "5432156789",
+      "email": "pranav@zoho.in"
+    }
+  ]
+}
