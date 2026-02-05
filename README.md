@@ -19,55 +19,96 @@ If you are developing a production application, we recommend updating the config
 export default defineConfig([
   globalIgnores(['dist']),
   {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+    # CRUD Operation (React + TypeScript + Vite)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+    Repository: https://github.com/TanishkaPatil051845/CRUD-OPERATION-APP
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+    Live deployment: (https://crud-operation-a.netlify.app/)
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+    ## Overview
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+    This project is a small CRUD application built with React, TypeScript and Vite. It provides a user list, a form to add/update users, and a simple mock backend (`db.json`) for local development.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+    ## Setup
+
+    - Install dependencies:
+
+    ```bash
+    npm install
+    ```
+
+    - Run the app in development mode:
+
+    ```bash
+    npm run dev
+    ```
+
+    - Build for production:
+
+    ```bash
+    npm run build
+    ```
+
+    - Preview the production build locally:
+
+    ```bash
+    npm run preview
+    ```
+
+    ## Mock API (json-server)
+
+    This repo includes `db.json` for a local mock API. To run `json-server` (if not installed globally):
+
+    ```bash
+    npm install -g json-server
+    json-server --watch db.json --port 3001
+    ```
+
+    API base URL (local): `http://localhost:3001`
+
+    Adjust `src/services/userService.ts` to point to a different port or backend as needed.
+
+    ## Adding new fields to the form
+
+    - Update the TypeScript type in `src/types/user.ts` to add the new field.
+    - Add validation rules in `src/config/userSchema.ts` (this project uses a schema to validate inputs).
+    - Update the form UI in `src/components/UserForm.tsx`:
+      - Add a new input field with `name` matching the type property.
+      - Hook it to the existing `useForm` hook so it participates in state and validation.
+    - If the backend requires the field, update `db.json` initial entries and `src/services/userService.ts` payload handling.
+
+    Example: to add `phone: string`:
+
+    - `src/types/user.ts`: add `phone?: string`
+    - `src/config/userSchema.ts`: add validation rule for `phone`
+    - `src/components/UserForm.tsx`: add JSX for phone input and include it in form submit
+
+    ## Assumptions & Design Decisions
+
+    - Uses `json-server` for local development to keep backend simple and mockable.
+    - Form state is handled by `src/hooks/useForm.ts` for reusability across components.
+    - The app uses simple, unopinionated styles in `App.css` and `index.css`.
+    - Accessibility: basic labels and inputs provided; more a11y improvements can be added.
+
+    ## Deployment
+
+    You can deploy this Vite app to Netlify, Vercel, or GitHub Pages. Typical steps for Vercel/Netlify:
+
+    - Connect the GitHub repository to Vercel/Netlify.
+    - Build command: `npm run build`
+    - Publish directory: `dist`
+    - If using the mock API, deploy a small server or use a hosted mock (e.g., jsonbin, mockapi) and update the API URL in `src/services/userService.ts`.
+
+    Add the deployed URL above once available.
+
+    ## Files of interest
+
+    - `src/components/UserForm.tsx` — form UI
+    - `src/components/UserList.tsx` — list and CRUD actions
+    - `src/services/userService.ts` — API calls
+    - `db.json` — mock backend data for `json-server`
+
+
+    ## License
+
+    This project does not include a license file. Add one if you plan to publish.
